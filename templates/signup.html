@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Signup</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Signup</h2>
+    <form method="POST" enctype="multipart/form-data">
+      
+      <!-- User Type -->
+      <label>User Type:</label>
+      <select name="user_type" required>
+        <option value="patient">Patient</option>
+        <option value="doctor">Doctor</option>
+      </select><br>
+
+      <!-- Name -->
+      <label>First Name:</label>
+      <input type="text" name="first_name" required><br>
+
+      <label>Last Name:</label>
+      <input type="text" name="last_name" required><br>
+
+      <!-- Profile Picture -->
+      <label>Profile Picture:</label>
+      <input type="file" name="profile_pic" accept="image/*"><br>
+
+      <!-- Credentials -->
+      <label>Username:</label>
+      <input type="text" name="username" required><br>
+
+      <label>Email:</label>
+      <input type="email" name="email" required><br>
+
+      <label>Password:</label>
+      <input type="password" name="password" required><br>
+
+      <label>Confirm Password:</label>
+      <input type="password" name="confirm_password" required><br>
+
+      <!-- Address -->
+      <label>Address Line 1:</label>
+      <input type="text" name="address_line1" required><br>
+
+      <label>City:</label>
+      <input type="text" name="city" required><br>
+
+      <label>State:</label>
+      <input type="text" name="state" required><br>
+
+      <label>Pincode:</label>
+      <input type="text" name="pincode" required><br>
+
+      <button type="submit">Signup</button>
+    </form>
+  </div>
+</body>
+</html>

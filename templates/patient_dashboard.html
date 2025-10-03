@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container patient-theme">
+  <div class="dashboard-header">
+    <h2>Patient Dashboard</h2>
+    <h3>{{ user.first_name }} {{ user.last_name }}</h3>
+
+    {% if user.profile_pic %}
+      <img src="{{ url_for('static', filename='uploads/' + user.profile_pic) }}" alt="Profile Picture">
+    {% endif %}
+
+    <p><b>Email:</b> {{ user.email }}</p>
+    <p><b>Address:</b> {{ user.address_line1 }}, {{ user.city }}, {{ user.state }} - {{ user.pincode }}</p>
+  </div>
+
+  <table class="table">
+    <tr><th>Checkup Times</th><td>{{ user.checkup_times or "Not Scheduled" }}</td></tr>
+    <tr><th>Doctors Consulted</th><td>{{ user.consulted_doctors or "None" }}</td></tr>
+    <tr><th>Bill Amount</th><td>{{ user.bill_amount or "₹0" }}</td></tr>
+  </table>
+
+  <a href="/logout" class="button logout">Logout</a>
+</div>
+{% endblock %}
